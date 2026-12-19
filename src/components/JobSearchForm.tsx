@@ -9,7 +9,7 @@ import {ErrorPopup} from './ui/ErrorPopup';
 import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
-import {MatchingFlow} from './AiMatching';
+import {MatchingFlowIllustrated} from './AiMatching';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
@@ -238,7 +238,7 @@ export const JobSearchForm: React.FC = () => {
                               <p className="subcopy mb-10">You set the bar once. Every morning we read the new
                                   listings against your profile and send the one that clears it. The rest you
                                   never see.</p>
-                              <MatchingFlow/>
+                              <MatchingFlowIllustrated/>
                           </div>
                       </article>
                       <article className="stack-card" style={{'--i': 2} as React.CSSProperties}>
