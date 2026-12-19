@@ -441,7 +441,7 @@
         text-align: center;
     }
 
-    /* ── Hero two-column: copy + noise funnel ─────────────────────────────── */
+    /* ── Hero two-column: copy + dot-matrix mascot ──────────────────────────── */
     .hero-grid {
         display: grid;
         grid-template-columns: 1.05fr .95fr;
@@ -456,172 +456,41 @@
         }
     }
 
-    /* ── Signature: noise funnel ───────────────────────────────────────────────
-       N listings scanned → one match survives. Communicates the whole pitch
-       in one glance. Decorative; aria-hidden in markup. */
-    .funnel {
-        position: relative;
-    }
-
-    .funnel-cap {
+    /* ── Hero artwork: the mascot cutout, re-set as a dot matrix ───────────────
+       Static SVG (src/assets/illustrations/hero-dots.svg) in ink/blue/gray on
+       the paper hero. The scanned → one-match stat rides on a plate above it. */
+    .hero-art-plate {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        margin-bottom: 0.75rem;
-        font-family: 'Geist', system-ui, sans-serif;
-        font-size: 0.75rem;
-        letter-spacing: 0.04em;
-        color: var(--clr-faint);
-    }
-
-    .funnel-cap .big {
-        font-weight: 700;
-        font-size: 1rem;
-        color: var(--clr-text);
-        letter-spacing: 0;
-        margin-right: 0.15rem;
-    }
-
-    .fun-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-    }
-
-    .fun-row {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-        border: 2px solid var(--clr-border);
-        background: var(--clr-raised);
-        padding: 0.6rem 0.8rem;
-        opacity: 0.55;
-    }
-
-    .fun-row .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--clr-muted);
-        flex: none;
-    }
-
-    .fun-row .bar {
-        height: 7px;
-        background: var(--clr-muted);
-    }
-
-    .fun-row .bar.b2 {
-        opacity: 0.55;
-    }
-
-    .fun-row.redact {
-        opacity: 0.4;
-    }
-
-    .fun-row.redact .bar {
-        background: repeating-linear-gradient(90deg, var(--clr-muted), var(--clr-muted) 6px, transparent 6px, transparent 10px);
-    }
-
-    .fun-arrow {
-        display: flex;
-        justify-content: center;
-        color: var(--clr-amber);
-        margin: 0.1rem 0;
-    }
-
-    .fun-match {
-        position: relative;
-        z-index: 2;
+        gap: 1rem;
         border: 2px solid var(--clr-text);
         background: var(--clr-base);
-        box-shadow: 4px 4px 0 var(--clr-amber);
-        padding: 0.95rem 1rem;
-        margin: 0.55rem 0;
-    }
-
-    .fun-mtop {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.6rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .fun-role {
-        font-weight: 700;
-        font-size: 1.125rem;
-        letter-spacing: -0.01em;
-        line-height: 1.1;
-    }
-
-    .fun-score {
+        box-shadow: 4px 4px 0 var(--clr-text);
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 1.25rem;
         font-family: 'Geist Mono', ui-monospace, monospace;
         font-size: 0.75rem;
-        font-weight: 600;
-        background: var(--clr-amber);
-        color: var(--clr-base);
-        padding: 0.15rem 0.45rem;
         letter-spacing: 0.04em;
-    }
-
-    .fun-meta {
-        font-size: 0.75rem;
         color: var(--clr-sub);
     }
 
-    .fun-tags {
-        display: flex;
-        gap: 0.35rem;
-        margin-top: 0.6rem;
-        flex-wrap: wrap;
-    }
-
-    .fun-tags span {
-        font-family: 'Geist Mono', ui-monospace, monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.03em;
-        border: 1.5px solid var(--clr-text);
-        padding: 0.1rem 0.4rem;
+    .hero-art-plate .big {
+        font-weight: 700;
+        font-size: 1rem;
         color: var(--clr-text);
+        margin-right: 0.15rem;
     }
 
-    /* Entrance: rows ghost in, match lands. Pure CSS so it's cheap. */
-    .reveal-row .fun-row {
-        animation: funRowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .hero-art-plate .match {
+        color: var(--clr-amber);
+        font-weight: 600;
     }
 
-    .reveal-row .fun-match {
-        animation: funMatchIn 0.55s 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes funRowIn {
-        from {
-            opacity: 0;
-            transform: translateX(-12px);
-        }
-        to {
-            opacity: var(--o, 0.55);
-            transform: translateX(0);
-        }
-    }
-
-    @keyframes funMatchIn {
-        from {
-            opacity: 0;
-            transform: translateY(10px) scale(0.97);
-        }
-        to {
-            opacity: 1;
-            transform: none;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .reveal-row .fun-row,
-        .reveal-row .fun-match {
-            animation: none;
-        }
+    .hero-art-img {
+        display: block;
+        width: 100%;
+        height: auto;
     }
 
     .page-shell {
@@ -1859,5 +1728,13 @@
 
     .stack-wide .stack-card > *:not(h2):not(.stack-line) {
         grid-column: 2;
+    }
+
+    /* The illustrated flow runs the full card width beneath the heading/subcopy
+       spread instead of sharing column 2. Pinned to row 2 so the heading's
+       1/-1 span can never push it further down. */
+    .stack-wide .stack-card > *:not(h2):not(.stack-line).hiw-flow {
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 }

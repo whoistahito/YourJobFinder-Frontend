@@ -10,6 +10,7 @@ import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
+import heroDots from '../assets/illustrations/hero-dots.svg';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
@@ -177,52 +178,14 @@ export const JobSearchForm: React.FC = () => {
                               </a>
                           </div>
                       </div>
-                      {/* Signature visual: the noise funnel — N listings scanned, one match survives. */}
-                      <div className="funnel reveal-row" aria-hidden="true">
-                          <div className="funnel-cap">
+                      {/* Hero artwork: the mascot cutout re-set as a dot matrix; the
+                          scanned → one-match stat rides on the plate above it. */}
+                      <div>
+                          <div className="hero-art-plate">
                               <span><span className="big">247</span> listings scanned today</span>
-                              <span>→ 1 match</span>
+                              <span className="match">→ 1 match</span>
                           </div>
-                          <div className="fun-stack">
-                              <div className="fun-row redact [--o:.42] [animation-delay:50ms]">
-                                  <span className="dot"/>
-                                  <span className="bar w-[62%]"/>
-                              </div>
-                              <div className="fun-row [--o:.55] [animation-delay:100ms]">
-                                  <span className="dot"/>
-                                  <span className="bar w-[48%]"/>
-                                  <span className="bar b2 w-[22%]"/>
-                              </div>
-                              <div className="fun-row redact [--o:.4] [animation-delay:150ms]">
-                                  <span className="dot"/>
-                                  <span className="bar w-[70%]"/>
-                              </div>
-                              <div className="fun-arrow">
-                                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                       strokeWidth="2.5">
-                                      <path d="M12 5v14M5 12l7 7 7-7"/>
-                                  </svg>
-                              </div>
-                              <div className="fun-match">
-                                  <div className="fun-mtop">
-                                      <span className="fun-role">Project Manager</span>
-                                      <span className="fun-score">96% fit</span>
-                                  </div>
-                                  <div className="fun-meta">Remote (EU) · €60–70k</div>
-                                  <div className="fun-tags">
-                                      <span>Agile </span><span>1+ years of experience</span>
-                                  </div>
-                              </div>
-                              <div className="fun-row [--o:.55] [animation-delay:250ms]">
-                                  <span className="dot"/>
-                                  <span className="bar w-[54%]"/>
-                                  <span className="bar b2 w-[30%]"/>
-                              </div>
-                              <div className="fun-row redact [--o:.4] [animation-delay:300ms]">
-                                  <span className="dot"/>
-                                  <span className="bar w-[66%]"/>
-                              </div>
-                          </div>
+                          <img src={heroDots} alt="" className="hero-art-img" decoding="async"/>
                       </div>
                   </div>
               </div>
@@ -235,11 +198,11 @@ export const JobSearchForm: React.FC = () => {
                           <h2>How it works</h2>
                           <div className="stack-line"/>
                           <div className="max-w-2xl">
-                              <p className="subcopy mb-10">You set the bar once. Every morning we read the new
+                              <p className="subcopy mb-8 md:mb-0">You set the bar once. Every morning we read the new
                                   listings against your profile and send the one that clears it. The rest you
                                   never see.</p>
-                              <MatchingFlowIllustrated/>
                           </div>
+                          <MatchingFlowIllustrated/>
                       </article>
                       <article className="stack-card" style={{'--i': 2} as React.CSSProperties}>
                           <WhyUsManifesto/>
