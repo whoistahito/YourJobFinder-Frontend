@@ -18,7 +18,7 @@
     --clr-amber: oklch(52% 0.20 245);
     --clr-amber-d: oklch(42% 0.18 245);
     --clr-amber-l: oklch(94% 0.04 245);
-    /* Night stage — the dark hero backdrop for the ASCII cockpit scene */
+    /* Night stage — the dark hero backdrop for the cockpit artwork */
     --clr-night: oklch(21% 0.055 272);
     --clr-night-deep: oklch(15% 0.045 272);
     --clr-night-line: oklch(38% 0.06 272);
@@ -476,7 +476,7 @@
         font-weight: 600;
     }
 
-    /* ── Night hero: cockpit ASCII scene on a dark navy stage ──────────────────
+    /* ── Night hero: the cockpit scene on a dark navy stage ────────────────────
        The section goes dark so the scene reads like the reference art; every
        hero-local light-theme rule gets a dark twin. */
     .hero-night {
@@ -509,8 +509,9 @@
         box-shadow: 0 0 0 rgba(233, 230, 222, 0.3);
     }
 
+    /* The link rides the artwork's bright horizon band — go light so it reads */
     .hero-night .link-quiet {
-        color: var(--clr-night-sub);
+        color: var(--clr-base);
     }
 
     .hero-night .link-quiet:hover {
@@ -519,7 +520,7 @@
 
     .hero-night .signin-chip {
         color: var(--clr-base);
-        background: transparent;
+        background: rgba(6, 13, 30, 0.88);
         border-color: var(--clr-night-line);
         box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.6);
     }
@@ -530,7 +531,7 @@
 
     .hero-night .hero-art-plate {
         color: var(--clr-night-sub);
-        background: transparent;
+        background: rgba(6, 13, 30, 0.92);
         border-color: var(--clr-night-line);
         box-shadow: 4px 4px 0 rgba(233, 230, 222, 0.16);
     }
@@ -543,89 +544,110 @@
         color: var(--clr-night-blue);
     }
 
-    /* ── ASCII hero artwork: full-bleed character scene behind the copy ────────
-       Three pre-composed canvases (desktop/tablet/mobile); JS sizes each one
-       to cover the section like object-fit: cover, the section crops the rest.
-       Decorative only: no pointer events, no selection, aria-hidden. */
-    /* Bundled 20 KB subset of GNU FreeMono (only the glyphs the scenes use):
-       guarantees braille, blocks and box drawing render at a uniform 0.6em
-       advance on every platform, so the character grid can never drift. */
-    @font-face {
-        font-family: 'ASCII Hero Mono';
-        src: url('./assets/ascii/ascii-hero-mono.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: block;
-    }
-
-    .ascii-hero {
+    /* ── Hero artwork: the cockpit scene itself, full-bleed ────────────────────
+       The reference illustration covers the whole hero like a poster; the copy
+       sits centered in the clear sky zone over a soft navy glow. */
+    .hero-art-full {
         position: absolute;
         inset: 0;
-        overflow: hidden;
-        pointer-events: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
         user-select: none;
         -webkit-user-select: none;
+        pointer-events: none;
         z-index: 0;
     }
 
-    .ascii-hero pre {
+    /* Floating job cards — sprites lifted from the illustration, re-placed
+       around the copy zone so the headline owns a clear patch of sky. */
+    .hero-float {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        margin: 0;
-        white-space: pre;
-        line-height: 1;
-        letter-spacing: 0;
-        font-kerning: none;
-        font-weight: 400;
-        color: transparent;
-        /* The first available font in this stack must cover every scene glyph
-           (braille, blocks, box drawing) at a uniform 0.6em advance — a partial
-           font makes missing chars fall back wider and the grid drifts. */
-        font-family: 'ASCII Hero Mono', 'FreeMono', 'Menlo', 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
-    }
-
-    /* Pre-JS fallback sizing (mono advance assumed 0.6em); refined by JS. */
-    .ah-pre-desktop {
-        display: none;
-        font-size: max(calc(100vw / 120), calc(100svh / 75));
-    }
-
-    .ah-pre-tablet {
-        display: none;
-        font-size: max(calc(100vw / 72), calc(100svh / 96));
-    }
-
-    .ah-pre-mobile {
-        display: none;
-        font-size: max(calc(100vw / 38.4), calc(100svh / 83));
-    }
-
-    @media (min-width: 1024px) {
-        .ah-pre-desktop {
-            display: block;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 1023.98px) {
-        .ah-pre-tablet {
-            display: block;
-        }
-    }
-
-    @media (max-width: 767.98px) {
-        .ah-pre-mobile {
-            display: block;
-        }
-    }
-
-    .ah-probe {
-        position: absolute;
-        visibility: hidden;
-        white-space: pre;
-        font-family: 'ASCII Hero Mono', 'FreeMono', 'Menlo', 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
+        z-index: 1;
         pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .hf-indeed {
+        left: 3%;
+        top: 1.2%;
+        width: clamp(230px, 22.5vw, 340px);
+    }
+
+    .hf-s-top {
+        left: 33.3%;
+        top: 15%;
+        width: clamp(56px, 6.4vw, 98px);
+    }
+
+    .hf-xing {
+        left: 44.4%;
+        top: 4.5%;
+        width: clamp(130px, 13.4vw, 200px);
+    }
+
+    .hf-linkedin {
+        left: 69.5%;
+        top: 11.5%;
+        width: clamp(260px, 27vw, 400px);
+    }
+
+    .hf-s-mid {
+        left: 63%;
+        top: 37%;
+        width: clamp(96px, 10vw, 152px);
+    }
+
+    .hf-s-tr {
+        left: 82%;
+        top: 3.9%;
+        width: clamp(88px, 9vw, 138px);
+    }
+
+    .hf-s-low {
+        left: 73.6%;
+        top: 51%;
+        width: clamp(88px, 8.9vw, 132px);
+    }
+
+    .hf-s-right {
+        left: 91.7%;
+        top: 53.3%;
+        width: clamp(70px, 7.2vw, 108px);
+    }
+
+    /* Phone: two cards frame the copy, the rest would only crowd it */
+    @media (max-width: 767.98px) {
+        .hf-s-top,
+        .hf-s-mid,
+        .hf-s-tr,
+        .hf-s-low,
+        .hf-s-right,
+        .hf-linkedin {
+            display: none;
+        }
+
+        .hf-indeed {
+            left: 5%;
+            top: 3.5%;
+            width: 132px;
+        }
+
+        .hf-xing {
+            left: auto;
+            right: 5%;
+            top: 7%;
+            width: 104px;
+        }
+    }
+
+    /* Tablet: drop the filler card that would share the subcopy's rows */
+    @media (max-width: 1023.98px) {
+        .hf-s-mid {
+            display: none;
+        }
     }
 
     .page-shell {
@@ -1872,66 +1894,4 @@
         grid-column: 1 / -1;
         grid-row: 2;
     }
-}
-
-/* ── ASCII hero scene color keys (assets/ascii/*.ts) ─────────────────────────
-   Kept OUTSIDE any @layer on purpose: the classes are composed at runtime
-   (`ah-${key}`), so Tailwind's content scan can never see the literal names
-   and would tree-shake them out of a layer. */
-.ah-w {
-    color: var(--clr-base);
-}
-
-.ah-b {
-    color: var(--clr-amber);
-}
-
-.ah-d {
-    color: var(--clr-night-sub);
-}
-
-.ah-n {
-    color: var(--clr-night-line);
-}
-
-.ah-i,
-.ah-k {
-    color: var(--clr-night-deep);
-}
-
-.ah-g {
-    color: var(--clr-muted);
-}
-
-/* Full-block runs: paint the whole advance box so inset block glyphs can't
-   leave hairline seams inside solid fills (paper, console, stripes). */
-.ah-x-w {
-    color: var(--clr-base);
-    background: var(--clr-base);
-}
-
-.ah-x-b {
-    color: var(--clr-amber);
-    background: var(--clr-amber);
-}
-
-.ah-x-d {
-    color: var(--clr-night-sub);
-    background: var(--clr-night-sub);
-}
-
-.ah-x-n {
-    color: var(--clr-night-line);
-    background: var(--clr-night-line);
-}
-
-.ah-x-i,
-.ah-x-k {
-    color: var(--clr-night-deep);
-    background: var(--clr-night-deep);
-}
-
-.ah-x-g {
-    color: var(--clr-muted);
-    background: var(--clr-muted);
 }

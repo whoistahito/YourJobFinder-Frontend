@@ -10,10 +10,15 @@ import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
-import {AsciiHero} from './AsciiHero';
-import {heroAscii as artDesktop} from '../assets/ascii/desktop';
-import {heroAscii as artTablet} from '../assets/ascii/tablet';
-import {heroAscii as artMobile} from '../assets/ascii/mobile';
+import cockpitBase from '../assets/illustrations/cockpit/base.jpg';
+import cardIndeed from '../assets/illustrations/cockpit/card-indeed.png';
+import cardXing from '../assets/illustrations/cockpit/card-xing.png';
+import cardLinkedin from '../assets/illustrations/cockpit/card-linkedin.png';
+import cardSTop from '../assets/illustrations/cockpit/card-s-top.png';
+import cardSMid from '../assets/illustrations/cockpit/card-s-mid.png';
+import cardSLow from '../assets/illustrations/cockpit/card-s-low.png';
+import cardSTr from '../assets/illustrations/cockpit/card-s-tr.png';
+import cardSRight from '../assets/illustrations/cockpit/card-s-right.png';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
@@ -154,21 +159,30 @@ export const JobSearchForm: React.FC = () => {
             error={error}
             onContactSupport={() => navigate('/contact')}
         />
-          {/* Hero Section — owns the first screen. The ASCII cockpit scene is
-              a full-bleed backdrop; the copy floats over the clear sky zone. */}
+          {/* Hero Section — owns the first screen. The cockpit artwork is the
+              full-bleed backdrop; the floating job cards are sprites lifted
+              from the same illustration, re-placed around a clear copy zone. */}
           <section className="hero-night relative border-b border-[color:var(--clr-border)] overflow-hidden min-h-[100svh] flex flex-col justify-center">
-              <AsciiHero desktop={artDesktop} tablet={artTablet} mobile={artMobile}/>
+              <img src={cockpitBase} alt="" className="hero-art-full" decoding="async" fetchPriority="high"/>
+              <img src={cardIndeed} alt="" className="hero-float hf-indeed" decoding="async"/>
+              <img src={cardSTop} alt="" className="hero-float hf-s-top" decoding="async"/>
+              <img src={cardXing} alt="" className="hero-float hf-xing" decoding="async"/>
+              <img src={cardLinkedin} alt="" className="hero-float hf-linkedin" decoding="async"/>
+              <img src={cardSMid} alt="" className="hero-float hf-s-mid" decoding="async"/>
+              <img src={cardSTr} alt="" className="hero-float hf-s-tr" decoding="async"/>
+              <img src={cardSLow} alt="" className="hero-float hf-s-low" decoding="async"/>
+              <img src={cardSRight} alt="" className="hero-float hf-s-right" decoding="async"/>
               <Link to="/login" className="signin-chip z-10">
                   <User size={14} weight="bold"/> Sign in
               </Link>
-              <div className="wrap relative z-10 py-16 md:py-24">
+              <div className="wrap relative z-10 flex flex-col items-center md:items-start text-center md:text-left py-16 md:py-20 -mt-[9vh] md:-mt-[7vh]">
                   <div className="max-w-4xl animate-fade-in-up">
                       <h1 className="heading-xl heading-gradient">Job Search on Autopilot</h1>
-                      <p className="mt-6 md:mt-10 subcopy max-w-2xl">Tell us what you want: skills, role, location.
-                          We
+                      <p className="mt-6 md:mt-8 subcopy max-w-2xl mx-auto md:mx-0">Tell us what you want: skills,
+                          role, location. We
                           only send
                           one email when a job actually fits. No spam.</p>
-                      <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
+                      <div className="mt-8 md:mt-10 flex flex-wrap justify-center md:justify-start items-center gap-4">
                           <button onClick={() => {
                               const el = document.getElementById('subscription-form');
                               if (el) el.scrollIntoView({behavior: 'smooth'});
@@ -181,7 +195,7 @@ export const JobSearchForm: React.FC = () => {
                           </a>
                       </div>
                       {/* Stat readout — styled like an instrument on the console */}
-                      <div className="hero-art-plate w-fit mt-8 md:mt-10">
+                      <div className="hero-art-plate w-fit mt-8 md:mt-10 mx-auto md:mx-0">
                           <span><span className="big">247</span> listings scanned today</span>
                           <span className="match">→ 1 match</span>
                       </div>
