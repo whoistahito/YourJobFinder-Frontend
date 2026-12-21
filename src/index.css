@@ -18,7 +18,7 @@
     --clr-amber: oklch(52% 0.20 245);
     --clr-amber-d: oklch(42% 0.18 245);
     --clr-amber-l: oklch(94% 0.04 245);
-    /* Night stage — the dark cockpit-POV hero (Moonset-style dither artwork) */
+    /* Night stage — the dark hero backdrop for the ASCII cockpit scene */
     --clr-night: oklch(21% 0.055 272);
     --clr-night-deep: oklch(15% 0.045 272);
     --clr-night-line: oklch(38% 0.06 272);
@@ -447,24 +447,7 @@
         text-align: center;
     }
 
-    /* ── Hero two-column: copy + dot-matrix mascot ──────────────────────────── */
-    .hero-grid {
-        display: grid;
-        grid-template-columns: 1.05fr .95fr;
-        gap: clamp(2rem, 5vw, 4.5rem);
-        align-items: center;
-    }
-
-    @media (max-width: 920px) {
-        .hero-grid {
-            grid-template-columns: 1fr;
-            gap: 3rem;
-        }
-    }
-
-    /* ── Hero artwork: cockpit POV on a dark navy stage ──────────────────────
-       Job-board cards floating outside the windshield; the scanned → one-match
-       stat rides on a plate above it. */
+    /* ── Hero stat plate: mono readout under the hero CTAs ─────────────────── */
     .hero-art-plate {
         display: flex;
         justify-content: space-between;
@@ -474,7 +457,7 @@
         background: var(--clr-base);
         box-shadow: 4px 4px 0 var(--clr-text);
         padding: 0.55rem 0.9rem;
-        margin-bottom: 1.25rem;
+        margin: 0;
         font-family: 'Geist Mono', ui-monospace, monospace;
         font-size: 0.75rem;
         letter-spacing: 0.04em;
@@ -493,28 +476,12 @@
         font-weight: 600;
     }
 
-    .hero-art-img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    /* ── Night hero: cockpit POV on a dark navy stage ─────────────────────────
-       The section goes dark so the dithered cockpit artwork reads like the
-       reference posters; every hero-local light-theme rule gets a dark twin. */
+    /* ── Night hero: cockpit ASCII scene on a dark navy stage ──────────────────
+       The section goes dark so the scene reads like the reference art; every
+       hero-local light-theme rule gets a dark twin. */
     .hero-night {
         background: var(--clr-night);
         border-bottom-color: var(--clr-night-deep);
-    }
-
-    .hero-night.dot-grid-bg::before {
-        background-image: radial-gradient(var(--clr-night-line) 1px, transparent 1px);
-        opacity: 0.45;
-        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 80%);
-    }
-
-    .hero-night .dot-cluster::before {
-        opacity: 0.3;
     }
 
     .hero-night .heading-gradient {
@@ -574,6 +541,91 @@
 
     .hero-night .hero-art-plate .match {
         color: var(--clr-night-blue);
+    }
+
+    /* ── ASCII hero artwork: full-bleed character scene behind the copy ────────
+       Three pre-composed canvases (desktop/tablet/mobile); JS sizes each one
+       to cover the section like object-fit: cover, the section crops the rest.
+       Decorative only: no pointer events, no selection, aria-hidden. */
+    /* Bundled 20 KB subset of GNU FreeMono (only the glyphs the scenes use):
+       guarantees braille, blocks and box drawing render at a uniform 0.6em
+       advance on every platform, so the character grid can never drift. */
+    @font-face {
+        font-family: 'ASCII Hero Mono';
+        src: url('./assets/ascii/ascii-hero-mono.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+    }
+
+    .ascii-hero {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        z-index: 0;
+    }
+
+    .ascii-hero pre {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+        white-space: pre;
+        line-height: 1;
+        letter-spacing: 0;
+        font-kerning: none;
+        font-weight: 400;
+        color: transparent;
+        /* The first available font in this stack must cover every scene glyph
+           (braille, blocks, box drawing) at a uniform 0.6em advance — a partial
+           font makes missing chars fall back wider and the grid drifts. */
+        font-family: 'ASCII Hero Mono', 'FreeMono', 'Menlo', 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
+    }
+
+    /* Pre-JS fallback sizing (mono advance assumed 0.6em); refined by JS. */
+    .ah-pre-desktop {
+        display: none;
+        font-size: max(calc(100vw / 120), calc(100svh / 75));
+    }
+
+    .ah-pre-tablet {
+        display: none;
+        font-size: max(calc(100vw / 72), calc(100svh / 96));
+    }
+
+    .ah-pre-mobile {
+        display: none;
+        font-size: max(calc(100vw / 38.4), calc(100svh / 83));
+    }
+
+    @media (min-width: 1024px) {
+        .ah-pre-desktop {
+            display: block;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023.98px) {
+        .ah-pre-tablet {
+            display: block;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .ah-pre-mobile {
+            display: block;
+        }
+    }
+
+    .ah-probe {
+        position: absolute;
+        visibility: hidden;
+        white-space: pre;
+        font-family: 'ASCII Hero Mono', 'FreeMono', 'Menlo', 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
+        pointer-events: none;
     }
 
     .page-shell {
@@ -1820,4 +1872,66 @@
         grid-column: 1 / -1;
         grid-row: 2;
     }
+}
+
+/* ── ASCII hero scene color keys (assets/ascii/*.ts) ─────────────────────────
+   Kept OUTSIDE any @layer on purpose: the classes are composed at runtime
+   (`ah-${key}`), so Tailwind's content scan can never see the literal names
+   and would tree-shake them out of a layer. */
+.ah-w {
+    color: var(--clr-base);
+}
+
+.ah-b {
+    color: var(--clr-amber);
+}
+
+.ah-d {
+    color: var(--clr-night-sub);
+}
+
+.ah-n {
+    color: var(--clr-night-line);
+}
+
+.ah-i,
+.ah-k {
+    color: var(--clr-night-deep);
+}
+
+.ah-g {
+    color: var(--clr-muted);
+}
+
+/* Full-block runs: paint the whole advance box so inset block glyphs can't
+   leave hairline seams inside solid fills (paper, console, stripes). */
+.ah-x-w {
+    color: var(--clr-base);
+    background: var(--clr-base);
+}
+
+.ah-x-b {
+    color: var(--clr-amber);
+    background: var(--clr-amber);
+}
+
+.ah-x-d {
+    color: var(--clr-night-sub);
+    background: var(--clr-night-sub);
+}
+
+.ah-x-n {
+    color: var(--clr-night-line);
+    background: var(--clr-night-line);
+}
+
+.ah-x-i,
+.ah-x-k {
+    color: var(--clr-night-deep);
+    background: var(--clr-night-deep);
+}
+
+.ah-x-g {
+    color: var(--clr-muted);
+    background: var(--clr-muted);
 }

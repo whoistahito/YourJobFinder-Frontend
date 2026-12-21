@@ -10,7 +10,10 @@ import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
-import cockpitPov from '../assets/illustrations/cockpit-pov.png';
+import {AsciiHero} from './AsciiHero';
+import {heroAscii as artDesktop} from '../assets/ascii/desktop';
+import {heroAscii as artTablet} from '../assets/ascii/tablet';
+import {heroAscii as artMobile} from '../assets/ascii/mobile';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
@@ -151,42 +154,36 @@ export const JobSearchForm: React.FC = () => {
             error={error}
             onContactSupport={() => navigate('/contact')}
         />
-          {/* Hero Section — owns the first screen */}
-          <section className="hero-night relative border-b border-[color:var(--clr-border)] dot-grid-bg overflow-hidden min-h-[100svh] flex flex-col justify-center">
-              <div className="dot-cluster"/>
+          {/* Hero Section — owns the first screen. The ASCII cockpit scene is
+              a full-bleed backdrop; the copy floats over the clear sky zone. */}
+          <section className="hero-night relative border-b border-[color:var(--clr-border)] overflow-hidden min-h-[100svh] flex flex-col justify-center">
+              <AsciiHero desktop={artDesktop} tablet={artTablet} mobile={artMobile}/>
               <Link to="/login" className="signin-chip z-10">
                   <User size={14} weight="bold"/> Sign in
               </Link>
-              <div className="wrap relative py-16 md:py-24">
-                  <div className="hero-grid">
-                      <div className="max-w-4xl animate-fade-in-up">
-                          <h1 className="heading-xl heading-gradient">Job Search on Autopilot</h1>
-                          <p className="mt-6 md:mt-10 subcopy max-w-2xl">Tell us what you want: skills, role, location.
-                              We
-                              only send
-                              one email when a job actually fits. No spam.</p>
-                          <div className="mt-8 md:mt-12 flex flex-wrap gap-4">
-                              <button onClick={() => {
-                                  const el = document.getElementById('subscription-form');
-                                  if (el) el.scrollIntoView({behavior: 'smooth'});
-                              }} className="minimal-btn">
-                                  <span className="text-xs">↗</span> Get matches
-                              </button>
-                              <a href="#how" className="link-quiet">
-                                  <span>How it works</span>
-                                  <span className="arrow">↗</span>
-                              </a>
-                          </div>
+              <div className="wrap relative z-10 py-16 md:py-24">
+                  <div className="max-w-4xl animate-fade-in-up">
+                      <h1 className="heading-xl heading-gradient">Job Search on Autopilot</h1>
+                      <p className="mt-6 md:mt-10 subcopy max-w-2xl">Tell us what you want: skills, role, location.
+                          We
+                          only send
+                          one email when a job actually fits. No spam.</p>
+                      <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
+                          <button onClick={() => {
+                              const el = document.getElementById('subscription-form');
+                              if (el) el.scrollIntoView({behavior: 'smooth'});
+                          }} className="minimal-btn">
+                              <span className="text-xs">↗</span> Get matches
+                          </button>
+                          <a href="#how" className="link-quiet">
+                              <span>How it works</span>
+                              <span className="arrow">↗</span>
+                          </a>
                       </div>
-                      {/* Hero artwork: POV from the cockpit — job-board cards
-                          floating in the night sky outside the windshield,
-                          drawn in the dark dot-dither poster style. */}
-                      <div>
-                          <div className="hero-art-plate">
-                              <span><span className="big">247</span> listings scanned today</span>
-                              <span className="match">→ 1 match</span>
-                          </div>
-                          <img src={cockpitPov} alt="" className="hero-art-img" decoding="async"/>
+                      {/* Stat readout — styled like an instrument on the console */}
+                      <div className="hero-art-plate w-fit mt-8 md:mt-10">
+                          <span><span className="big">247</span> listings scanned today</span>
+                          <span className="match">→ 1 match</span>
                       </div>
                   </div>
               </div>
