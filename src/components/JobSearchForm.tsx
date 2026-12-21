@@ -11,6 +11,7 @@ import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
 import cockpitBase from '../assets/illustrations/cockpit-dots/hero-dots.jpg';
+import cockpitMobile from '../assets/illustrations/cockpit-dots/hero-dots-mobile.jpg';
 import cardIndeed from '../assets/illustrations/cockpit-dots/card-indeed.png';
 import cardXing from '../assets/illustrations/cockpit-dots/card-xing.png';
 import cardLinkedin from '../assets/illustrations/cockpit-dots/card-linkedin.png';
@@ -163,7 +164,10 @@ export const JobSearchForm: React.FC = () => {
               full-bleed backdrop; the floating job cards are sprites lifted
               from the same illustration, re-placed around a clear copy zone. */}
           <section className="hero-night relative border-b border-[color:var(--clr-border)] overflow-hidden min-h-[100svh] flex flex-col justify-center">
-              <img src={cockpitBase} alt="" className="hero-art-full" decoding="async" fetchPriority="high"/>
+              <picture className="contents">
+                  <source media="(max-width: 767.98px)" srcSet={cockpitMobile}/>
+                  <img src={cockpitBase} alt="" className="hero-art-full" decoding="async" fetchPriority="high"/>
+              </picture>
               <img src={cardIndeed} alt="" className="hero-float hf-indeed" decoding="async"/>
               <img src={cardSTop} alt="" className="hero-float hf-s-top" decoding="async"/>
               <img src={cardXing} alt="" className="hero-float hf-xing" decoding="async"/>

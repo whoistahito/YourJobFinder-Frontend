@@ -618,8 +618,14 @@
         width: clamp(46px, 4.9vw, 70px);
     }
 
-    /* Phone: two cards frame the copy, the rest would only crowd it */
+    /* Phone: two cards frame the copy, the rest would only crowd it.
+       The portrait backdrop (sky + full cloud band + deck) is bottom-anchored
+       so shorter phones crop the sky, never the clouds or console. */
     @media (max-width: 767.98px) {
+        .hero-art-full {
+            object-position: center bottom;
+        }
+
         .hf-s-top,
         .hf-s-mid,
         .hf-s-tr,
