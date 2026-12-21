@@ -18,6 +18,12 @@
     --clr-amber: oklch(52% 0.20 245);
     --clr-amber-d: oklch(42% 0.18 245);
     --clr-amber-l: oklch(94% 0.04 245);
+    /* Night stage — the dark cockpit-POV hero (Moonset-style dither artwork) */
+    --clr-night: oklch(21% 0.055 272);
+    --clr-night-deep: oklch(15% 0.045 272);
+    --clr-night-line: oklch(38% 0.06 272);
+    --clr-night-sub: oklch(78% 0.02 272);
+    --clr-night-blue: oklch(72% 0.14 255);
     /* Danger — reserved for destructive/error states only */
     --clr-danger: oklch(52% 0.22 25);
     --clr-danger-l: oklch(95% 0.03 25);
@@ -456,9 +462,9 @@
         }
     }
 
-    /* ── Hero artwork: the mascot cutout, re-set as a dot matrix ───────────────
-       Static SVG (src/assets/illustrations/hero-dots.svg) in ink/blue/gray on
-       the paper hero. The scanned → one-match stat rides on a plate above it. */
+    /* ── Hero artwork: cockpit POV on a dark navy stage ──────────────────────
+       Job-board cards floating outside the windshield; the scanned → one-match
+       stat rides on a plate above it. */
     .hero-art-plate {
         display: flex;
         justify-content: space-between;
@@ -491,6 +497,83 @@
         display: block;
         width: 100%;
         height: auto;
+    }
+
+    /* ── Night hero: cockpit POV on a dark navy stage ─────────────────────────
+       The section goes dark so the dithered cockpit artwork reads like the
+       reference posters; every hero-local light-theme rule gets a dark twin. */
+    .hero-night {
+        background: var(--clr-night);
+        border-bottom-color: var(--clr-night-deep);
+    }
+
+    .hero-night.dot-grid-bg::before {
+        background-image: radial-gradient(var(--clr-night-line) 1px, transparent 1px);
+        opacity: 0.45;
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 80%);
+    }
+
+    .hero-night .dot-cluster::before {
+        opacity: 0.3;
+    }
+
+    .hero-night .heading-gradient {
+        background: linear-gradient(90deg, var(--clr-base), #A9AEC8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero-night .subcopy {
+        color: var(--clr-night-sub);
+    }
+
+    .hero-night .minimal-btn {
+        color: var(--clr-night);
+        border-color: var(--clr-night);
+        box-shadow: 4px 4px 0 rgba(233, 230, 222, 0.3);
+    }
+
+    .hero-night .minimal-btn:hover {
+        box-shadow: 2px 2px 0 rgba(233, 230, 222, 0.3);
+    }
+
+    .hero-night .minimal-btn:active {
+        box-shadow: 0 0 0 rgba(233, 230, 222, 0.3);
+    }
+
+    .hero-night .link-quiet {
+        color: var(--clr-night-sub);
+    }
+
+    .hero-night .link-quiet:hover {
+        color: var(--clr-base);
+    }
+
+    .hero-night .signin-chip {
+        color: var(--clr-base);
+        background: transparent;
+        border-color: var(--clr-night-line);
+        box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.6);
+    }
+
+    .hero-night .signin-chip:hover {
+        box-shadow: 4px 4px 0 rgba(37, 99, 235, 0.6);
+    }
+
+    .hero-night .hero-art-plate {
+        color: var(--clr-night-sub);
+        background: transparent;
+        border-color: var(--clr-night-line);
+        box-shadow: 4px 4px 0 rgba(233, 230, 222, 0.16);
+    }
+
+    .hero-night .hero-art-plate .big {
+        color: var(--clr-base);
+    }
+
+    .hero-night .hero-art-plate .match {
+        color: var(--clr-night-blue);
     }
 
     .page-shell {

@@ -10,7 +10,7 @@ import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
-import heroDots from '../assets/illustrations/hero-dots.svg';
+import cockpitPov from '../assets/illustrations/cockpit-pov.png';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
@@ -152,7 +152,7 @@ export const JobSearchForm: React.FC = () => {
             onContactSupport={() => navigate('/contact')}
         />
           {/* Hero Section — owns the first screen */}
-          <section className="relative border-b border-[color:var(--clr-border)] dot-grid-bg overflow-hidden min-h-[100svh] flex flex-col justify-center">
+          <section className="hero-night relative border-b border-[color:var(--clr-border)] dot-grid-bg overflow-hidden min-h-[100svh] flex flex-col justify-center">
               <div className="dot-cluster"/>
               <Link to="/login" className="signin-chip z-10">
                   <User size={14} weight="bold"/> Sign in
@@ -178,14 +178,15 @@ export const JobSearchForm: React.FC = () => {
                               </a>
                           </div>
                       </div>
-                      {/* Hero artwork: the mascot cutout re-set as a dot matrix; the
-                          scanned → one-match stat rides on the plate above it. */}
+                      {/* Hero artwork: POV from the cockpit — job-board cards
+                          floating in the night sky outside the windshield,
+                          drawn in the dark dot-dither poster style. */}
                       <div>
                           <div className="hero-art-plate">
                               <span><span className="big">247</span> listings scanned today</span>
                               <span className="match">→ 1 match</span>
                           </div>
-                          <img src={heroDots} alt="" className="hero-art-img" decoding="async"/>
+                          <img src={cockpitPov} alt="" className="hero-art-img" decoding="async"/>
                       </div>
                   </div>
               </div>
