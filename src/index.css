@@ -573,49 +573,49 @@
     .hf-indeed {
         left: 3%;
         top: 1.2%;
-        width: clamp(230px, 22.5vw, 340px);
+        width: clamp(190px, 17.6vw, 254px);
     }
 
     .hf-s-top {
         left: 33.3%;
         top: 15%;
-        width: clamp(56px, 6.4vw, 98px);
+        width: clamp(48px, 5vw, 72px);
     }
 
     .hf-xing {
         left: 44.4%;
         top: 4.5%;
-        width: clamp(130px, 13.4vw, 200px);
+        width: clamp(140px, 14.6vw, 212px);
     }
 
     .hf-linkedin {
         left: 69.5%;
         top: 11.5%;
-        width: clamp(260px, 27vw, 400px);
+        width: clamp(250px, 25.4vw, 370px);
     }
 
     .hf-s-mid {
         left: 63%;
         top: 37%;
-        width: clamp(96px, 10vw, 152px);
+        width: clamp(64px, 6.6vw, 95px);
     }
 
     .hf-s-tr {
         left: 82%;
         top: 3.9%;
-        width: clamp(88px, 9vw, 138px);
+        width: clamp(72px, 7.4vw, 106px);
     }
 
     .hf-s-low {
         left: 73.6%;
         top: 51%;
-        width: clamp(88px, 8.9vw, 132px);
+        width: clamp(56px, 5.8vw, 84px);
     }
 
     .hf-s-right {
         left: 91.7%;
         top: 53.3%;
-        width: clamp(70px, 7.2vw, 108px);
+        width: clamp(46px, 4.9vw, 70px);
     }
 
     /* Phone: two cards frame the copy, the rest would only crowd it */

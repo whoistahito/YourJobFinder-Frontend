@@ -10,15 +10,15 @@ import {LocationInput} from './ui/LocationInput';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
-import cockpitBase from '../assets/illustrations/cockpit/base.jpg';
-import cardIndeed from '../assets/illustrations/cockpit/card-indeed.png';
-import cardXing from '../assets/illustrations/cockpit/card-xing.png';
-import cardLinkedin from '../assets/illustrations/cockpit/card-linkedin.png';
-import cardSTop from '../assets/illustrations/cockpit/card-s-top.png';
-import cardSMid from '../assets/illustrations/cockpit/card-s-mid.png';
-import cardSLow from '../assets/illustrations/cockpit/card-s-low.png';
-import cardSTr from '../assets/illustrations/cockpit/card-s-tr.png';
-import cardSRight from '../assets/illustrations/cockpit/card-s-right.png';
+import cockpitBase from '../assets/illustrations/cockpit-dots/hero-dots.jpg';
+import cardIndeed from '../assets/illustrations/cockpit-dots/card-indeed.png';
+import cardXing from '../assets/illustrations/cockpit-dots/card-xing.png';
+import cardLinkedin from '../assets/illustrations/cockpit-dots/card-linkedin.png';
+import cardSTop from '../assets/illustrations/cockpit-dots/card-s-top.png';
+import cardSMid from '../assets/illustrations/cockpit-dots/card-s-mid.png';
+import cardSLow from '../assets/illustrations/cockpit-dots/card-s-low.png';
+import cardSTr from '../assets/illustrations/cockpit-dots/card-s-tr.png';
+import cardSRight from '../assets/illustrations/cockpit-dots/card-s-right.png';
 import {WhyUsManifesto} from './WhyUsVariants';
 
 export const JobSearchForm: React.FC = () => {
