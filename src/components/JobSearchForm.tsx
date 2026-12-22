@@ -198,11 +198,9 @@ export const JobSearchForm: React.FC = () => {
                               <span className="arrow">↗</span>
                           </a>
                       </div>
-                      {/* Stat readout — styled like an instrument on the console */}
-                      <div className="hero-art-plate w-fit mt-8 md:mt-10 mx-auto md:mx-0">
-                          <span><span className="big">247</span> listings scanned today</span>
-                          <span className="match">→ 1 match</span>
-                      </div>
+                      {/* Footprint of the removed stat readout — keeps the copy
+                          block in its verified clear-sky position */}
+                      <div aria-hidden="true" className="h-[78px] md:h-[86px]"/>
                   </div>
               </div>
           </section>
