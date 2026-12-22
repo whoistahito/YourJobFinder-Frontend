@@ -1,12 +1,15 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {Link} from 'react-router-dom';
-import {Check, User} from '@phosphor-icons/react';
+import {ArrowRight, Check, User} from '@phosphor-icons/react';
 import {Input} from './ui/Input';
 import {Button} from './ui/Button';
 import {Select} from './ui/Select';
 import {SuccessPopup} from './ui/SuccessPopup';
 import {ErrorPopup} from './ui/ErrorPopup';
 import {LocationInput} from './ui/LocationInput';
+import {Stepper} from './ui/Stepper';
+import {StepRecap} from './ui/StepRecap';
+import {TokenField} from './ui/TokenField';
 import {useJobSearch} from '../hooks/useJobSearch';
 import {Footer} from './Footer';
 import {MatchingFlowIllustrated} from './AiMatching';
@@ -22,8 +25,25 @@ import cardSTr from '../assets/illustrations/cockpit-dots/card-s-tr.png';
 import cardSRight from '../assets/illustrations/cockpit-dots/card-s-right.png';
 import {WhyUsManifesto} from './WhyUsVariants';
 
+const JOB_TYPE_OPTIONS = [
+    {value: '', label: 'Select job type'},
+    {value: 'full-time', label: 'Full Time'},
+    {value: 'part-time', label: 'Part Time'},
+    {value: 'working-student', label: 'Working Student'},
+    {value: 'internship', label: 'Internship'},
+];
+
+const JOB_TYPE_LABELS: Record<string, string> = Object.fromEntries(
+    JOB_TYPE_OPTIONS.map(option => [option.value, option.label]),
+);
+
+const FORM_STEPS = ['The job', 'Your profile'];
+
 export const JobSearchForm: React.FC = () => {
   const {
+    step,
+    handleContinue,
+    goToBasics,
     formData,
     formErrors,
     isSubmitting,
@@ -47,24 +67,35 @@ export const JobSearchForm: React.FC = () => {
       removeSkill,
       addEducation,
       removeEducation,
-      handleSkillKeyDown,
-      handleEducationKeyDown,
       addExperience,
       removeExperience,
-      handleExperienceKeyDown,
       acceptedTerms,
       termsError,
       handleTermsChange
   } = useJobSearch();
 
-    // Local UI only state for progressive disclosure of quick-add chips
-    const [showSkillExamples, setShowSkillExamples] = useState(false);
-    const [showEducationExamples, setShowEducationExamples] = useState(false);
-    const [showExperienceExamples, setShowExperienceExamples] = useState(false);
-    // Optional enrichments deferred behind a single toggle (progressive disclosure).
-    const [showBoost, setShowBoost] = useState(false);
-
     const stackRef = useRef<HTMLDivElement | null>(null);
+    const stepHeadingRef = useRef<HTMLHeadingElement | null>(null);
+    const prevStepRef = useRef(step);
+
+    // Move focus to the new step's heading when the step changes (keyboard and
+    // screen-reader users land on the question they now need to answer).
+    useEffect(() => {
+        if (prevStepRef.current === step) return;
+        prevStepRef.current = step;
+        stepHeadingRef.current?.focus();
+    }, [step]);
+
+    const handleFormSubmit = (event: React.FormEvent) => {
+        if (step === 1) {
+            event.preventDefault();
+            handleContinue();
+            return;
+        }
+        handleSubmit(event);
+    };
+
+    const jobTypeLabel = JOB_TYPE_LABELS[formData.jobType] ?? formData.jobType;
 
     useEffect(() => {
         const wrapper = stackRef.current;
@@ -210,258 +241,174 @@ export const JobSearchForm: React.FC = () => {
                   </div>
               </div>
           </section>
-          {/* Form Section */}
+          {/* Form Section — two steps: the job, then the required profile.
+              Uses the same 90rem frame as the cards above so the panel edges
+              and inner padding line up with the other sections on desktop. */}
           <div id="subscription-form" className="relative w-full pt-8 md:pt-16 pb-20">
-              <div className="wrap">
+              <div className="stack-wide mx-auto px-6">
                   <div className="panel p-6 sm:p-10 md:p-14">
-                      <form onSubmit={handleSubmit} className="form-grid">
-                          {/* Role */}
-                          <div className="md:col-span-1">
-                              <Input label="Role" variant="minimal" type="text" value={formData.position}
-                                     onChange={handleInputChange('position')} onBlur={handleBlur('position')}
-                                     placeholder="Frontend Developer" required
-                                     error={touched.position ? formErrors.position : undefined}/>
-                          </div>
-                          {/* Job Type */}
-                          <div className="md:col-span-1">
-                              <Select label="Job Type" variant="minimal" value={formData.jobType}
-                                      onChange={handleInputChange('jobType')} onBlur={handleBlur('jobType')} required
-                                      error={touched.jobType ? formErrors.jobType : undefined}
-                                      options={[{value: '', label: 'Select job type'}, {
-                                          value: 'full-time',
-                                          label: 'Full Time'
-                                      }, {value: 'part-time', label: 'Part Time'}, {
-                                          value: 'working-student',
-                                          label: 'Working Student'
-                                      }, {value: 'internship', label: 'Internship'}]}/>
-                          </div>
-                          {/* Location */}
-                          <div className="md:col-span-1">
-                              <LocationInput variant="minimal" value={formData.location} onChange={handleLocationInput}
-                                             onBlur={handleBlur('location')} suggestions={suggestions}
-                                             showSuggestions={showSuggestions} suggestionsRef={suggestionsRef}
-                                             onSuggestionClick={handleSuggestionClick}
-                                             error={touched.location ? formErrors.location : undefined}/>
-                          </div>
-                          {/* Email */}
-                          <div className="md:col-span-1">
-                              <Input label="Email" variant="minimal" type="email" value={formData.email}
-                                     onChange={handleInputChange('email')} onBlur={handleBlur('email')}
-                                     placeholder="you@domain.com" required
-                                     error={touched.email ? formErrors.email : undefined}/>
-                          </div>
-                          {/* Optional enrichments deferred behind a toggle (progressive disclosure) */}
-                          <div className="md:col-span-2">
-                              <button type="button" onClick={() => setShowBoost(s => !s)}
-                                      aria-expanded={showBoost}
-                                      aria-controls="boost-fields"
-                                      className="boost-toggle">
-                                  <span>Boost match quality (optional)</span>
-                                  <span className="boost-toggle-sign" aria-hidden="true">{showBoost ? '−' : '+'}</span>
-                              </button>
-                          </div>
-                          {showBoost && (
+                      <Stepper steps={FORM_STEPS} current={step} className="mb-8"/>
+                      <form onSubmit={handleFormSubmit} noValidate className="form-grid">
+                          {step === 1 ? (
                               <>
-                          {/* Skills Token Field */}
-                                  <div id="boost-fields" className="md:col-span-2 space-y-3">
-                              <div className="flex flex-col gap-1">
-                                  <div className="flex items-center gap-3 flex-wrap">
-                                      <label className="tag-meta font-semibold" htmlFor="skills-input">What are your key
-                                          skills? (up to 10)</label>
-                                      {formErrors.skills &&
-                                          <span className="text-xs text-[color:var(--clr-danger)] ml-auto">{formErrors.skills}</span>}
+                                  <div className="md:col-span-2">
+                                      <h3 ref={stepHeadingRef} tabIndex={-1}
+                                          className="section-heading section-heading--md scroll-mt-24 focus:outline-none">
+                                          The job you want.
+                                      </h3>
+                                      <p className="subcopy subcopy-sm mt-1.5 max-w-2xl">
+                                          Four quick basics. Next you'll tell the AI what to match against.
+                                      </p>
                                   </div>
-                                  <p className="micro-hint" id="skills-hint">Add core technologies & tools (e.g. React,
-                                      TypeScript, PostgreSQL). Avoid soft skills.</p>
-                              </div>
-                              <div className={"token-field " + (touched.skills ? '' : '')}
-                                   aria-describedby="skills-hint">
-                                  {formData.skills.map(skill => (
-                                      <span key={skill} className="tag-badge">
-                        {skill}
-                                          <button type="button" aria-label={`Remove ${skill}`}
-                                                  onClick={() => removeSkill(skill)}>&times;</button>
-                      </span>
-                                  ))}
-                                  {formData.skills.length < 10 && (
-                                      <input
-                                          id="skills-input"
-                                          type="text"
-                                          aria-label="Add skill"
-                                          placeholder={formData.skills.length === 0 ? 'Type a skill & hit Enter' : 'Add another skill'}
-                                          onKeyDown={handleSkillKeyDown}
-                                          onFocus={() => setShowSkillExamples(true)}
-                                          className="tag-input"
+                                  {/* Role */}
+                                  <div className="md:col-span-1">
+                                      <Input label="Role" variant="minimal" type="text" value={formData.position}
+                                             onChange={handleInputChange('position')} onBlur={handleBlur('position')}
+                                             placeholder="Frontend Developer" required
+                                             error={touched.position ? formErrors.position : undefined}/>
+                                  </div>
+                                  {/* Job Type */}
+                                  <div className="md:col-span-1">
+                                      <Select label="Job Type" variant="minimal" value={formData.jobType}
+                                              onChange={handleInputChange('jobType')} onBlur={handleBlur('jobType')} required
+                                              error={touched.jobType ? formErrors.jobType : undefined}
+                                              options={JOB_TYPE_OPTIONS}/>
+                                  </div>
+                                  {/* Location */}
+                                  <div className="md:col-span-1">
+                                      <LocationInput variant="minimal" value={formData.location} onChange={handleLocationInput}
+                                                     onBlur={handleBlur('location')} suggestions={suggestions}
+                                                     showSuggestions={showSuggestions} suggestionsRef={suggestionsRef}
+                                                     onSuggestionClick={handleSuggestionClick}
+                                                     error={touched.location ? formErrors.location : undefined}/>
+                                  </div>
+                                  {/* Email */}
+                                  <div className="md:col-span-1">
+                                      <Input label="Email" variant="minimal" type="email" value={formData.email}
+                                             onChange={handleInputChange('email')} onBlur={handleBlur('email')}
+                                             placeholder="you@domain.com" required
+                                             error={touched.email ? formErrors.email : undefined}/>
+                                  </div>
+                                  {/* Continue to step 2 */}
+                                  <div className="md:col-span-2 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 pt-2">
+                                      <Button type="submit" className="jsf-submit-btn shrink-0 max-w-full">
+                                          Continue to your profile <ArrowRight size={16} weight="bold" aria-hidden="true"/>
+                                      </Button>
+                                      <p className="text-xs text-[color:var(--clr-sub)]">
+                                          Takes about a minute. No password needed.
+                                      </p>
+                                  </div>
+                              </>
+                          ) : (
+                              <>
+                                  <div className="md:col-span-2">
+                                      <h3 ref={stepHeadingRef} tabIndex={-1}
+                                          className="section-heading section-heading--md scroll-mt-24 focus:outline-none">
+                                          Now, what should we match?
+                                      </h3>
+                                      <p className="subcopy subcopy-sm mt-1.5 max-w-2xl">
+                                          Add at least one skill, one education entry and one experience entry. The more
+                                          you add, the tighter the match.
+                                      </p>
+                                  </div>
+                                  <StepRecap
+                                      className="md:col-span-2"
+                                      label="Matching for"
+                                      items={[formData.position, jobTypeLabel, formData.location]}
+                                      actionLabel="Edit basics"
+                                      onAction={goToBasics}
+                                  />
+                                  <div className="md:col-span-2 flex flex-col gap-6 md:gap-7">
+                                      <TokenField
+                                          id="skills"
+                                          index={1}
+                                          label="What are your key skills?"
+                                          hint="Core technologies, tools and methods. Avoid soft skills."
+                                          tokens={formData.skills}
+                                          max={10}
+                                          examples={['Project Management', 'Quality Assurance', 'CE Marking', 'Python', 'Risk Assessment', 'Regulatory Compliance']}
+                                          placeholder="Type a skill"
+                                          morePlaceholder="Add another skill"
+                                          error={formErrors.skills}
+                                          onAdd={addSkill}
+                                          onRemove={removeSkill}
                                       />
-                                  )}
-                              </div>
-                              {showSkillExamples && (
-                                  <div className="example-chips" role="list" aria-label="Quick add skills">
-                                      {['Project Management', 'Quality Assurance', 'CE Marking', 'Python', 'Risk Assessment', 'Regulatory Compliance'].map(ex => {
-                                          const added = formData.skills.some(s => s.toLowerCase() === ex.toLowerCase());
-                                          return (
-                                              <button
-                                                  type="button"
-                                                  key={ex}
-                                                  onClick={() => addSkill(ex)}
-                                                  disabled={added}
-                                                  className="example-chip"
-                                                  aria-pressed={added}
-                                                  role="listitem"
-                                              >{ex}</button>
-                                          );
-                                      })}
-                                  </div>
-                              )}
-                          </div>
-                          {/* Education Token Field */}
-                          <div className="md:col-span-2 space-y-3">
-                              <div className="flex flex-col gap-1">
-                                  <div className="flex items-center gap-3 flex-wrap">
-                                      <label className="tag-meta font-semibold" htmlFor="education-input">What education
-                                          do you have? (max 3)</label>
-                                      {formErrors.education && <span
-                                          className="text-xs text-[color:var(--clr-danger)] ml-auto">{formErrors.education}</span>}
-                                  </div>
-                                  <p className="micro-hint" id="education-hint">Add your highest degree or relevant
-                                      certifications (e.g. BSc Computer Science, AWS Certified). Keep it concise.</p>
-                              </div>
-                              <div className="token-field" aria-describedby="education-hint">
-                                  {formData.education.map(entry => (
-                                      <span key={entry} className="tag-badge">
-                        {entry}
-                                          <button type="button" aria-label={`Remove ${entry}`}
-                                                  onClick={() => removeEducation(entry)}>&times;</button>
-                      </span>
-                                  ))}
-                                  {formData.education.length < 3 && (
-                                      <input
-                                          id="education-input"
-                                          type="text"
-                                          aria-label="Add education"
-                                          placeholder={formData.education.length === 0 ? 'Type & hit Enter' : 'Add another'}
-                                          onKeyDown={handleEducationKeyDown}
-                                          onFocus={() => setShowEducationExamples(true)}
-                                          className="tag-input"
+                                      <TokenField
+                                          id="education"
+                                          index={2}
+                                          label="What education do you have?"
+                                          hint="Highest degree or relevant certifications. Keep it concise."
+                                          tokens={formData.education}
+                                          max={3}
+                                          examples={['BSc Computer Science', 'MSc Microbiology', 'IHK Certificate', 'SCP Certificate']}
+                                          placeholder="Type a degree"
+                                          morePlaceholder="Add another"
+                                          error={formErrors.education}
+                                          onAdd={addEducation}
+                                          onRemove={removeEducation}
                                       />
-                                  )}
-                              </div>
-                              {showEducationExamples && (
-                                  <div className="example-chips" role="list" aria-label="Quick add education">
-                                      {['BSc Computer Science', 'MSc Microbiology', 'IHK Certificate', 'SCP Certificate'].map(ex => {
-                                          const added = formData.education.some(s => s.toLowerCase() === ex.toLowerCase());
-                                          return (
-                                              <button
-                                                  type="button"
-                                                  key={ex}
-                                                  onClick={() => addEducation(ex)}
-                                                  disabled={added}
-                                                  className="example-chip"
-                                                  aria-pressed={added}
-                                                  role="listitem"
-                                              >{ex}</button>
-                                          );
-                                      })}
-                                  </div>
-                              )}
-                          </div>
-                          {/* Experience Token Field */}
-                          <div className="md:col-span-2 space-y-3">
-                              <div className="flex flex-col gap-1">
-                                  <div className="flex items-center gap-3 flex-wrap">
-                                      <label className="tag-meta font-semibold" htmlFor="experience-input">What work
-                                          experience do you have? (max 3)</label>
-                                      {formErrors.experience && <span
-                                          className="text-xs text-[color:var(--clr-danger)] ml-auto">{formErrors.experience}</span>}
-                                  </div>
-                                  <p className="micro-hint" id="experience-hint">Add your key previous roles or years of
-                                      experience (e.g. "3 years as Backend Developer", "Senior Product Manager"). Keep
-                                      it concise.</p>
-                              </div>
-                              <div className="token-field" aria-describedby="experience-hint">
-                                  {formData.experience.map(entry => (
-                                      <span key={entry} className="tag-badge">
-                        {entry}
-                                          <button type="button" aria-label={`Remove ${entry}`}
-                                                  onClick={() => removeExperience(entry)}>&times;</button>
-                      </span>
-                                  ))}
-                                  {formData.experience.length < 3 && (
-                                      <input
-                                          id="experience-input"
-                                          type="text"
-                                          aria-label="Add experience"
-                                          placeholder={formData.experience.length === 0 ? 'Type & hit Enter' : 'Add another'}
-                                          onKeyDown={handleExperienceKeyDown}
-                                          onFocus={() => setShowExperienceExamples(true)}
-                                          className="tag-input"
+                                      <TokenField
+                                          id="experience"
+                                          index={3}
+                                          label="What work experience do you have?"
+                                          hint="Key roles or years of experience. Internships and student jobs count."
+                                          tokens={formData.experience}
+                                          max={3}
+                                          examples={['2 years as Frontend Developer', '5+ years Backend Engineer', 'Trainee as Product Manager', 'Internship Data Analyst']}
+                                          placeholder="Type a role or years"
+                                          morePlaceholder="Add another"
+                                          error={formErrors.experience}
+                                          onAdd={addExperience}
+                                          onRemove={removeExperience}
                                       />
-                                  )}
-                              </div>
-                              {showExperienceExamples && (
-                                  <div className="example-chips" role="list" aria-label="Quick add experience">
-                                      {['2 years as Frontend Developer', '5+ years Backend Engineer', 'Trainee as Product Manager', 'internship Data Analyst'].map(ex => {
-                                          const added = formData.experience.some(s => s.toLowerCase() === ex.toLowerCase());
-                                          return (
-                                              <button
-                                                  type="button"
-                                                  key={ex}
-                                                  onClick={() => addExperience(ex)}
-                                                  disabled={added}
-                                                  className="example-chip"
-                                                  aria-pressed={added}
-                                                  role="listitem"
-                                              >{ex}</button>
-                                          );
-                                      })}
                                   </div>
-                              )}
-                          </div>
+                                  {/* Terms acceptance */}
+                                  <div className="md:col-span-2">
+                                      <label className="flex items-start gap-3 cursor-pointer select-none">
+                                          <span className="relative inline-flex mt-0.5 shrink-0">
+                                              <input
+                                                  type="checkbox"
+                                                  checked={acceptedTerms}
+                                                  onChange={e => handleTermsChange(e.target.checked)}
+                                                  aria-invalid={!!termsError}
+                                                  aria-describedby="terms-error"
+                                                  className="peer h-6 w-6 appearance-none border-2 border-[color:var(--clr-text)] bg-[color:var(--clr-base)] checked:bg-[color:var(--clr-amber)] cursor-pointer focus:outline-none focus-visible:shadow-[3px_3px_0_var(--clr-amber)]"
+                                              />
+                                              <Check
+                                                  className="pointer-events-none absolute inset-0 m-auto h-4 w-4 text-[color:var(--clr-base)] opacity-0 peer-checked:opacity-100"
+                                                  weight="bold"/>
+                                          </span>
+                                          <span className="text-sm text-[color:var(--clr-sub)] leading-snug">
+                                              I have read and agree to the{' '}
+                                              <Link to="/terms"
+                                                    className="font-medium text-[color:var(--clr-text)] underline decoration-dotted underline-offset-2">Terms of Use</Link>
+                                              {' '}and the{' '}
+                                              <Link to="/privacy"
+                                                    className="font-medium text-[color:var(--clr-text)] underline decoration-dotted underline-offset-2">Privacy Policy</Link>.
+                                          </span>
+                                      </label>
+                                      {termsError &&
+                                          <p id="terms-error" className="text-xs text-[color:var(--clr-danger)] mt-1.5">{termsError}</p>}
+                                  </div>
+                                  {/* Submit */}
+                                  <div className="md:col-span-2 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 pt-2">
+                                      <Button type="submit" isLoading={isSubmitting} className="jsf-submit-btn shrink-0 max-w-full">
+                                          Start monitoring
+                                      </Button>
+                                      <button type="button" className="link-quiet shrink-0" onClick={goToBasics}>
+                                          Back to the basics
+                                      </button>
+                                      <p className="text-xs text-[color:var(--clr-sub)]">
+                                          One email per day at most, only when a match exists.
+                                      </p>
+                                  </div>
                               </>
                           )}
-                          {/* Terms acceptance */}
-                          <div className="md:col-span-2">
-                              <label className="flex items-start gap-3 cursor-pointer select-none">
-                                  <span className="relative inline-flex mt-0.5 shrink-0">
-                                      <input
-                                          type="checkbox"
-                                          checked={acceptedTerms}
-                                          onChange={e => handleTermsChange(e.target.checked)}
-                                          aria-invalid={!!termsError}
-                                          aria-describedby="terms-error"
-                                          className="peer h-6 w-6 appearance-none border-2 border-[color:var(--clr-text)] bg-[color:var(--clr-base)] checked:bg-[color:var(--clr-amber)] cursor-pointer focus:outline-none focus-visible:shadow-[3px_3px_0_var(--clr-amber)]"
-                                      />
-                                      <Check
-                                          className="pointer-events-none absolute inset-0 m-auto h-4 w-4 text-[color:var(--clr-base)] opacity-0 peer-checked:opacity-100"
-                                          weight="bold"/>
-                                  </span>
-                                  <span className="text-sm text-[color:var(--clr-sub)] leading-snug">
-                                      I have read and agree to the{' '}
-                                      <Link to="/terms"
-                                            className="font-medium text-[color:var(--clr-text)] underline decoration-dotted underline-offset-2">Terms of Use</Link>
-                                      {' '}and the{' '}
-                                      <Link to="/privacy"
-                                            className="font-medium text-[color:var(--clr-text)] underline decoration-dotted underline-offset-2">Privacy Policy</Link>.
-                                  </span>
-                              </label>
-                              {termsError &&
-                                  <p id="terms-error" className="text-xs text-[color:var(--clr-danger)] mt-1.5">{termsError}</p>}
-                          </div>
-                          {/* Submit */}
-                          <div className="md:col-span-2 flex flex-col md:flex-row md:items-center gap-6 pt-4">
-                              <Button type="submit" isLoading={isSubmitting}
-                                      className="jsf-submit-btn">
-                                  Start monitoring
-                              </Button>
-                              <p className="text-xs text-[color:var(--clr-sub)]">One email per day at most, only when a match
-                                  exists.</p>
-                          </div>
                           {/* Submit state for screen readers: sending / sent / errors */}
-                          <p role="status" aria-live="polite"
-                             className="sr-only">
+                          <p role="status" aria-live="polite" className="sr-only">
                               {isSubmitting ? 'Sending your subscription…' : error ? `Subscription failed: ${error}` : showSuccessPopup ? 'Subscription confirmed.' : ''}
                           </p>
-              </form>
+                      </form>
                   </div>
               </div>
           </div>

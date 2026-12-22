@@ -29,6 +29,7 @@ export interface Suggestion {
 }
 
 export const useJobSearch = () => {
+    const [step, setStep] = useState<1 | 2>(1);
     const [formData, setFormData] = useState<FormData>({
         position: '',
         jobType: '',
@@ -95,13 +96,16 @@ export const useJobSearch = () => {
                 return undefined;
 
             case 'skills':
-                if (Array.isArray(value) && value.length > 10) return 'Maximum 10 skills';
+                if (!Array.isArray(value) || value.length === 0) return 'Add at least one skill';
+                if (value.length > 10) return 'Maximum 10 skills';
                 return undefined;
             case 'education':
-                if (Array.isArray(value) && value.length > 3) return 'Maximum 3 entries';
+                if (!Array.isArray(value) || value.length === 0) return 'Add at least one education entry';
+                if (value.length > 3) return 'Add up to 3 entries';
                 return undefined;
             case 'experience':
-                if (Array.isArray(value) && value.length > 3) return 'Maximum 3 entries';
+                if (!Array.isArray(value) || value.length === 0) return 'Add at least one experience entry';
+                if (value.length > 3) return 'Add up to 3 entries';
                 return undefined;
 
             default:
@@ -136,6 +140,34 @@ export const useJobSearch = () => {
             ...prev,
             [field]: error
         }));
+    };
+
+    const basicFields: Array<keyof FormData> = ['position', 'jobType', 'location', 'email'];
+
+    // Step 1 → 2: mark the four basics touched, validate them, and only move
+    // on when they are all valid. Profile errors are left alone.
+    const handleContinue = (): boolean => {
+        setTouched(prev => ({...prev, position: true, jobType: true, location: true, email: true}));
+        const nextErrors: FormErrors = {};
+        basicFields.forEach(field => {
+            const error = validateField(field, formData[field]);
+            if (error) nextErrors[field] = error;
+        });
+        setFormErrors(prev => {
+            const next = {...prev};
+            basicFields.forEach(field => delete next[field]);
+            return {...next, ...nextErrors};
+        });
+        if (Object.keys(nextErrors).length > 0) return false;
+        setShowSuggestions(false);
+        setStep(2);
+        return true;
+    };
+
+    // Step 2 → 1: keep every value (and terms) so editing is lossless.
+    const goToBasics = () => {
+        setShowSuggestions(false);
+        setStep(1);
     };
 
     useEffect(() => {
@@ -353,6 +385,9 @@ export const useJobSearch = () => {
                 education: false,
                 experience: false
             });
+            selectedCountryCodeRef.current = '';
+            setShowSuggestions(false);
+            setStep(1);
         } catch (err) {
             console.error(err);
             setError('An unexpected error occurred, please try again.');
@@ -420,34 +455,6 @@ export const useJobSearch = () => {
         setFormData(prev => ({...prev, education: prev.education.filter(e => e !== entry)}));
     };
 
-    const handleSkillKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (['Enter', 'Tab', ','].includes(e.key)) {
-            e.preventDefault();
-            const target = e.target as HTMLInputElement;
-            addSkill(target.value);
-            target.value = '';
-        } else if (e.key === 'Backspace') {
-            const target = e.target as HTMLInputElement;
-            if (!target.value && formData.skills.length) {
-                removeSkill(formData.skills[formData.skills.length - 1]);
-            }
-        }
-    };
-
-    const handleEducationKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (['Enter', 'Tab'].includes(e.key)) {
-            e.preventDefault();
-            const target = e.target as HTMLInputElement;
-            addEducation(target.value);
-            target.value = '';
-        } else if (e.key === 'Backspace') {
-            const target = e.target as HTMLInputElement;
-            if (!target.value && formData.education.length) {
-                removeEducation(formData.education[formData.education.length - 1]);
-            }
-        }
-    };
-
     const addExperience = (raw: string) => {
         const entry = raw.trim();
         if (!entry) return;
@@ -462,21 +469,10 @@ export const useJobSearch = () => {
         setFormData(prev => ({...prev, experience: prev.experience.filter(e => e !== entry)}));
     };
 
-    const handleExperienceKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (['Enter', 'Tab'].includes(e.key)) {
-            e.preventDefault();
-            const target = e.target as HTMLInputElement;
-            addExperience(target.value);
-            target.value = '';
-        } else if (e.key === 'Backspace') {
-            const target = e.target as HTMLInputElement;
-            if (!target.value && formData.experience.length) {
-                removeExperience(formData.experience[formData.experience.length - 1]);
-            }
-        }
-    };
-
     return {
+        step,
+        handleContinue,
+        goToBasics,
         formData,
         formErrors,
         isSubmitting,
@@ -501,11 +497,8 @@ export const useJobSearch = () => {
         removeSkill,
         addEducation,
         removeEducation,
-        handleSkillKeyDown,
-        handleEducationKeyDown,
         addExperience,
         removeExperience,
-        handleExperienceKeyDown,
         acceptedTerms,
         termsError,
         handleTermsChange: (checked: boolean) => {

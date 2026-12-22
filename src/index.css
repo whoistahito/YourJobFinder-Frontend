@@ -334,9 +334,14 @@
         display: inline-flex;
         align-items: center;
         gap: 0.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: inherit;
         font-size: 0.875rem;
         font-weight: 500;
         color: var(--clr-sub);
+        cursor: pointer;
         position: relative;
         transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -354,6 +359,11 @@
 
     .link-quiet:hover {
         color: var(--clr-text);
+    }
+
+    .link-quiet:focus-visible {
+        outline: 2px solid var(--clr-amber);
+        outline-offset: 3px;
     }
 
     .link-quiet:hover::after {
@@ -400,28 +410,6 @@
         }
     }
 
-    /* Progressive-disclosure toggle for optional enrichment fields */
-    .boost-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--clr-text);
-        padding: 0.5rem 0.75rem;
-        border: 2px solid var(--clr-text);
-        background: var(--clr-base);
-        cursor: pointer;
-        transition: background 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Phones need a 44px tap target */
-    @media (max-width: 767px) {
-        .boost-toggle {
-            min-height: 44px;
-        }
-    }
-
     /* Footer links read as running text on desktop; on a phone they are taps */
     @media (max-width: 767px) {
         .footer-nav a {
@@ -429,22 +417,6 @@
             align-items: center;
             min-height: 44px;
         }
-    }
-
-    .boost-toggle:hover {
-        background: var(--clr-amber-l);
-    }
-
-    .boost-toggle:active {
-        transform: translate(1px, 1px);
-    }
-
-    .boost-toggle-sign {
-        font-size: 1rem;
-        line-height: 1;
-        color: var(--clr-amber);
-        width: 1em;
-        text-align: center;
     }
 
     /* ── Night hero: the cockpit scene on a dark navy stage ────────────────────
@@ -654,7 +626,7 @@
         transition: box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .token-field.focused {
+    .token-field:focus-within {
         box-shadow: 3px 3px 0 var(--clr-amber);
     }
 
@@ -1975,4 +1947,309 @@
     .hiw-step-title {
         font-size: 1.125rem;
     }
+}
+
+/* ── Two-step form: Stepper, Step recap, Token field ────────────────────────
+   Shared by the landing form and catalogued on /design-system. Kept outside
+   @layer so compound state classes (.is-done, .is-invalid …) always survive. */
+
+/* Stepper — numbered step labels + segmented progress bar */
+.stepper {
+    width: 100%;
+}
+
+.stepper-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin: 0 0 0.7rem;
+    padding: 0;
+    list-style: none;
+}
+
+.stepper-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clr-faint);
+}
+
+.stepper-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 2px solid var(--clr-border);
+    background: var(--clr-base);
+    font-size: 0.625rem;
+    line-height: 1;
+    color: var(--clr-faint);
+}
+
+.stepper-step.is-current {
+    color: var(--clr-text);
+}
+
+.stepper-step.is-current .stepper-num {
+    border-color: var(--clr-text);
+    background: var(--clr-amber);
+    color: var(--clr-base);
+}
+
+.stepper-step.is-done {
+    color: var(--clr-text);
+}
+
+.stepper-step.is-done .stepper-num {
+    border-color: var(--clr-text);
+    background: var(--clr-amber-l);
+    color: var(--clr-amber-d);
+}
+
+.stepper-bar {
+    display: flex;
+    height: 0.625rem;
+    border: 2px solid var(--clr-text);
+    background: var(--clr-base);
+}
+
+.stepper-bar-seg {
+    flex: 1;
+    height: 100%;
+    background: transparent;
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepper-bar-seg.is-filled {
+    background: var(--clr-amber);
+}
+
+@media (max-width: 639px) {
+    .stepper-step {
+        letter-spacing: 0.08em;
+    }
+}
+
+/* Step recap — what step 1 chose, with a way back */
+.step-recap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--clr-text);
+    background: var(--clr-amber-l);
+}
+
+.step-recap-label {
+    display: block;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clr-amber-d);
+}
+
+.step-recap-value {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--clr-text);
+    overflow-wrap: anywhere;
+}
+
+.step-recap-sep {
+    margin: 0 0.4rem;
+    color: var(--clr-amber-d);
+}
+
+.step-recap-action {
+    flex-shrink: 0;
+    padding: 0.35rem 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--clr-text);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.step-recap-action:hover {
+    color: var(--clr-amber-d);
+}
+
+.step-recap-action:focus-visible {
+    outline: 2px solid var(--clr-amber);
+    outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+    .step-recap {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+}
+
+/* Token field (enhanced) — numbered label, counter, errors, Add button, quick add */
+.token-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.token-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.token-index {
+    flex-shrink: 0;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--clr-amber-d);
+}
+
+.token-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--clr-text);
+}
+
+.token-count {
+    flex-shrink: 0;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--clr-faint);
+}
+
+.token-field .tag-input {
+    flex: 1 1 10ch;
+    padding: 0.25rem 0;
+}
+
+.token-field .tag-badge {
+    max-width: 100%;
+    height: auto;
+    min-height: 2rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.token-field .tag-badge button {
+    flex-shrink: 0;
+}
+
+.token-field.is-invalid {
+    border-color: var(--clr-danger);
+}
+
+.token-field.is-invalid:focus-within {
+    box-shadow: 3px 3px 0 var(--clr-danger);
+}
+
+.token-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 2rem;
+    padding: 0 0.7rem;
+    border: 2px solid var(--clr-text);
+    background: var(--clr-base);
+    color: var(--clr-text);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.token-add:hover:not(:disabled) {
+    background: var(--clr-amber);
+    color: var(--clr-base);
+}
+
+.token-add:active:not(:disabled) {
+    transform: translate(1px, 1px);
+}
+
+.token-add:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.token-add:focus-visible {
+    outline: 2px solid var(--clr-amber);
+    outline-offset: 2px;
+}
+
+.token-full {
+    padding: 0.25rem 0.2rem;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clr-faint);
+}
+
+.token-error {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--clr-danger);
+}
+
+.token-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.5rem;
+    margin-top: 0.1rem;
+}
+
+.token-examples-label {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clr-faint);
+}
+
+.token-example-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0;
 }

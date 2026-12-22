@@ -8,6 +8,9 @@ import {Badge} from '../components/ui/Badge';
 import {IconTile} from '../components/ui/IconTile';
 import {MarkerList} from '../components/ui/MarkerList';
 import {Chip} from '../components/ui/Chip';
+import {Stepper} from '../components/ui/Stepper';
+import {StepRecap} from '../components/ui/StepRecap';
+import {TokenField} from '../components/ui/TokenField';
 import {SuccessPopup} from '../components/ui/SuccessPopup';
 import {ErrorPopup} from '../components/ui/ErrorPopup';
 import {MatchingFlow} from '../components/AiMatching';
@@ -52,6 +55,15 @@ const Panel: React.FC<{ children: React.ReactNode }> = ({children}) => (
 export const DesignSystem: React.FC = () => {
     const [showSuccess, setShowSuccess] = useState(false);
     const [showError, setShowError] = useState(false);
+    const [demoTokens, setDemoTokens] = useState(['React', 'TypeScript']);
+    const addDemoToken = (raw: string) => {
+        const token = raw.trim().replace(/\s+/g, ' ');
+        if (!token) return;
+        setDemoTokens(prev => {
+            if (prev.length >= 10 || prev.some(t => t.toLowerCase() === token.toLowerCase())) return prev;
+            return [...prev, token];
+        });
+    };
 
     return (
         <main id="main-content" className="soft-ui min-h-screen">
@@ -165,6 +177,7 @@ export const DesignSystem: React.FC = () => {
                     <Spec label="Inline / link CTAs (CSS classes)">
                         <button className="minimal-btn"><span className="text-xs">↗</span> minimal-btn</button>
                         <button type="button" className="link-quiet"><span>link-quiet</span><span className="arrow">↗</span></button>
+                        <button type="button" className="link-quiet"><span>link-quiet (button)</span></button>
                     </Spec>
                 </Section>
 
@@ -200,21 +213,68 @@ export const DesignSystem: React.FC = () => {
                             <Input label="Location" icon={MapPin} placeholder="e.g. Berlin, Germany"/>
                         </Spec>
                     </div>
-                    <Spec label="Token field (skills) — Chip components">
-                        <div className="token-field w-full max-w-lg">
-                            <Chip onRemove={() => {
-                            }}>React</Chip>
-                            <Chip onRemove={() => {
-                            }}>TypeScript</Chip>
-                            <Chip onRemove={() => {
-                            }}>PostgreSQL</Chip>
-                            <input className="tag-input" placeholder="Add another skill" readOnly/>
+                    {/* Two-step form primitives */}
+                    <div className="grid lg:grid-cols-2 gap-8">
+                        <Spec label="Stepper — form progress (two steps)" className="!block">
+                            <div className="border-[length:2px] border-[color:var(--clr-text)] bg-[color:var(--clr-raised)] p-5">
+                                <Stepper steps={['The job', 'Your profile']} current={2}/>
+                            </div>
+                        </Spec>
+                        <Spec label="Step recap — restates the previous step with an edit action" className="!block">
+                            <div className="max-w-xl">
+                                <StepRecap
+                                    label="Matching for"
+                                    items={['Frontend Developer', 'Full Time', 'Berlin, Germany']}
+                                    actionLabel="Edit basics"
+                                    onAction={() => {
+                                    }}
+                                />
+                            </div>
+                        </Spec>
+                    </div>
+                    <Spec label="Token field — interactive (counter, Add button, quick add)" className="!block">
+                        <div className="max-w-xl">
+                            <TokenField
+                                id="ds-skills"
+                                index={1}
+                                label="What are your key skills?"
+                                hint="Core technologies, tools and methods. Avoid soft skills."
+                                tokens={demoTokens}
+                                max={10}
+                                examples={['Project Management', 'Quality Assurance', 'Python', 'Risk Assessment']}
+                                placeholder="Type a skill"
+                                morePlaceholder="Add another skill"
+                                onAdd={addDemoToken}
+                                onRemove={token => setDemoTokens(prev => prev.filter(t => t !== token))}
+                            />
+                        </div>
+                    </Spec>
+                    <Spec label="Token field — error state" className="!block">
+                        <div className="max-w-xl">
+                            <TokenField
+                                id="ds-education"
+                                index={2}
+                                label="What education do you have?"
+                                hint="Highest degree or relevant certifications. Keep it concise."
+                                tokens={[]}
+                                max={3}
+                                examples={['BSc Computer Science', 'MSc Microbiology', 'IHK Certificate']}
+                                placeholder="Type a degree or certificate"
+                                morePlaceholder="Add another"
+                                error="Add at least one education entry"
+                                onAdd={() => {
+                                }}
+                                onRemove={() => {
+                                }}
+                            />
                         </div>
                     </Spec>
                     <Spec label="Quick-add chips (example variant)">
                         <Chip variant="example">Python</Chip>
-                        <Chip variant="example">Project Management</Chip>
-                        <Chip variant="example" disabled>Already added</Chip>
+                        <Chip variant="example" pressed>Added state</Chip>
+                        <Chip variant="example" disabled>Maximum reached</Chip>
+                        <Chip onRemove={() => {
+                        }}>React (tag)</Chip>
                     </Spec>
                 </Section>
 
