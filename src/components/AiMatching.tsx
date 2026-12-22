@@ -58,28 +58,43 @@ export const MatchingFlow: React.FC = () => (
     </div>
 );
 
-// Illustrated variant used on the landing page: each step IS an illustration —
-// the AI reading postings, your profile as the bar, the one email — as a
-// full-width row beneath the heading/subcopy spread (.hiw-flow in index.css
-// spans it across both grid columns). MatchingFlow above stays the plain
-// schematic that the DesignSystem page shows.
-const Step: React.FC<{ n: string; caption: string; img: string }> = ({n, caption, img}) => (
-    <div className="flex-1 min-w-0">
-        <div className="flex h-44 items-center justify-center border-[length:2px] border-[color:var(--clr-text)] bg-[color:var(--clr-base)] p-3 shadow-[4px_4px_0_var(--clr-text)] sm:h-48 sm:p-4">
-            <img src={img} alt="" className="max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
-        </div>
-        <p className="eyebrow mt-2 text-center text-[color:var(--clr-sub)]">{n} · {caption}</p>
-    </div>
-);
+// Illustrated variant used on the landing page: three step cards, each with
+// its illustration, step number, heading and a one-line explanation. The
+// list spans both grid columns of the stack card (.hiw-flow in index.css).
+const steps = [
+    {
+        n: '01',
+        title: 'Set your preferences',
+        desc: 'Tell us your desired role, skills, location.',
+        img: profileCheck,
+    },
+    {
+        n: '02',
+        title: 'AI finds your matches',
+        desc: 'We analyze job postings and compare them to your profile.',
+        img: robotSort,
+    },
+    {
+        n: '03',
+        title: 'Get your daily email',
+        desc: 'Receive jobs daily in your email inbox.',
+        img: mailOpen,
+    },
+];
 
 export const MatchingFlowIllustrated: React.FC = () => (
-    <div className="hiw-flow md:mt-10 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3"
-         role="img"
-         aria-label="Every morning the AI reads the new postings, checks them against your profile, and sends one email only when a job fits.">
-        <Step n="01" caption="Every posting" img={robotSort}/>
-        <Arrow note="checked against you" className="sm:pb-0"/>
-        <Step n="02" caption="Your profile" img={profileCheck}/>
-        <Arrow note="only if it fits" className="sm:pb-0"/>
-        <Step n="03" caption="One email" img={mailOpen}/>
-    </div>
+    <ol className="hiw-flow" aria-label="How it works in three steps">
+        {steps.map(s => (
+            <li key={s.n} className="hiw-step">
+                <div className="hiw-step-art">
+                    <img src={s.img} alt="" loading="lazy" decoding="async"/>
+                </div>
+                <div className="hiw-step-body">
+                    <span className="hiw-step-num">{s.n}</span>
+                    <h3 className="hiw-step-title">{s.title}</h3>
+                    <p className="hiw-step-desc">{s.desc}</p>
+                </div>
+            </li>
+        ))}
+    </ol>
 );
