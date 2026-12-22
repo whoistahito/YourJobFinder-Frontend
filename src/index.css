@@ -606,10 +606,12 @@
             width: 132px;
         }
 
+        /* Lower right: clear of the Sign in chip and the CTA row, framing the
+           copy from the open sky just above the cloud bank. */
         .hf-xing {
             left: auto;
             right: 5%;
-            top: 7%;
+            top: 60%;
             width: 104px;
         }
     }
