@@ -208,7 +208,7 @@ export const JobSearchForm: React.FC = () => {
                               const el = document.getElementById('subscription-form');
                               if (el) el.scrollIntoView({behavior: 'smooth'});
                           }} className="minimal-btn">
-                              <span className="text-xs">↗</span> Get matches
+                              <span className="text-xs">↗</span> Try it out
                           </button>
                           <a href="#how" className="link-quiet">
                               <span>How it works</span>
