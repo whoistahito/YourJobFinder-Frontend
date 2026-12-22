@@ -98,21 +98,10 @@ export const JobSearchForm: React.FC = () => {
             };
         };
 
-        // Desktop: sticky deck. Dynamic height so the last card releases before
-        // the footer without a huge spacer.
+        // Desktop: sticky deck. No extra spacer runway — the two cards sit in
+        // normal flow, so card 1 pins while card 2 slides over it and the
+        // form follows immediately after card 2 (no dead scroll, no gap).
         const setupDesktop = () => {
-            const computeHeight = () => {
-                const vh = window.innerHeight;
-                const totalCardsHeight = cards.reduce((sum, c) => sum + c.offsetHeight, 0);
-                const firstHeight = cards[0].offsetHeight;
-                const target = firstHeight + (totalCardsHeight - firstHeight) + (vh - firstHeight * 0.6);
-                wrapper.style.setProperty('--stack-height', `${target}px`);
-            };
-            computeHeight();
-            const ro = new ResizeObserver(computeHeight);
-            cards.forEach(c => ro.observe(c));
-            window.addEventListener('resize', computeHeight);
-
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     const el = entry.target as HTMLElement;
@@ -123,9 +112,6 @@ export const JobSearchForm: React.FC = () => {
 
             return () => {
                 observer.disconnect();
-                ro.disconnect();
-                window.removeEventListener('resize', computeHeight);
-                wrapper.style.removeProperty('--stack-height');
                 cards.forEach(c => c.classList.remove('is-active'));
             };
         };
@@ -205,7 +191,7 @@ export const JobSearchForm: React.FC = () => {
               </div>
           </section>
           {/* Trust before the ask: how it works + privacy */}
-          <section id="how" className="relative stack-wide mx-auto px-6 pt-8 md:pt-16 pb-6 space-y-10">
+          <section id="how" className="relative stack-wide mx-auto px-6 pt-8 md:pt-16 space-y-10">
               <div ref={stackRef} className="stack-wrapper">
                   <div className="stack-spacer">
                       <article className="stack-card" style={{'--i': 1} as React.CSSProperties}>
@@ -225,7 +211,7 @@ export const JobSearchForm: React.FC = () => {
               </div>
           </section>
           {/* Form Section */}
-          <div id="subscription-form" className="relative w-full pt-12 md:pt-20 pb-20">
+          <div id="subscription-form" className="relative w-full pt-8 md:pt-16 pb-20">
               <div className="wrap">
                   <div className="panel p-6 sm:p-10 md:p-14">
                       <form onSubmit={handleSubmit} className="form-grid">

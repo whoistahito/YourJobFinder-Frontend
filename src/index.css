@@ -826,14 +826,10 @@
 
     .stack-wrapper {
         position: relative;
-        --stack-count: 2;
-        --stack-extra: 60vh;
-        margin-bottom: 6rem;
     }
 
     .stack-spacer {
         position: relative;
-        height: var(--stack-height, calc(var(--stack-count) * 100dvh + var(--stack-extra)));
     }
 
     .stack-card {
@@ -905,10 +901,6 @@
     /* Mobile: the sticky deck doesn't work with viewport-tall cards. Use a
        plain vertical stack and reveal each card with a fade + slide on scroll. */
     @media (max-width: 767px) {
-        .stack-spacer {
-            height: auto !important;
-        }
-
         .stack-card {
             position: relative;
             top: auto;
