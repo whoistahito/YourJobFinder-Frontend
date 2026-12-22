@@ -22,16 +22,11 @@ export const WhyUsManifesto: React.FC = () => (
     <>
         <h2>Your data<br/>stays yours.</h2>
         <div className="stack-line"/>
-        <div className="max-w-2xl space-y-6">
+        <div className="max-w-2xl">
             <p className="subcopy">
                 Your profile does exactly one thing: find you a job. We never sell it, never share it
                 with recruiters, and never mine it for ads. There are no ads here to mine it for.
             </p>
-            <div className="flex flex-wrap gap-2">
-                <Badge tone="accent">Never sold</Badge>
-                <Badge tone="accent">Never shared</Badge>
-                <Badge tone="ink">No ads, ever</Badge>
-            </div>
         </div>
     </>
 );
