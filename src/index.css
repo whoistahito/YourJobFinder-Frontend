@@ -428,19 +428,19 @@
     }
 
     .hero-night .heading-gradient {
-        background: linear-gradient(90deg, var(--clr-base), #A9AEC8);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        background: none;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        color: #FFFFFF;
     }
 
     .hero-night .subcopy {
-        color: var(--clr-night-sub);
+        color: #F1F4FF;
     }
 
     .hero-night .minimal-btn {
-        color: var(--clr-night);
-        border-color: var(--clr-night);
+        color: var(--clr-base);
+        border-color: var(--clr-night-deep);
         box-shadow: 4px 4px 0 rgba(233, 230, 222, 0.3);
     }
 
@@ -452,24 +452,61 @@
         box-shadow: 0 0 0 rgba(233, 230, 222, 0.3);
     }
 
-    /* The link rides the artwork's bright horizon band — go light so it reads */
+    .hero-night .minimal-btn:focus-visible,
+    .hero-night .link-quiet:focus-visible,
+    .hero-night .signin-chip:focus-visible {
+        outline: 2px solid var(--clr-base);
+        outline-offset: 3px;
+    }
+
+    /* The link crosses the bright cloud band: permanent underline, white
+       text and a small shadow instead of hover-only emphasis. */
     .hero-night .link-quiet {
-        color: var(--clr-base);
+        color: #FFFFFF;
+        text-shadow: 0 1px 2px rgba(4, 8, 24, 0.55);
     }
 
     .hero-night .link-quiet:hover {
-        color: var(--clr-base);
+        color: #FFFFFF;
+    }
+
+    .hero-night .link-quiet::after {
+        display: none;
+    }
+
+    .hero-night .link-quiet > span:first-child {
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 4px;
     }
 
     .hero-night .signin-chip {
-        color: var(--clr-base);
-        background: rgba(6, 13, 30, 0.88);
-        border-color: var(--clr-night-line);
+        color: #FFFFFF;
+        background: rgba(4, 8, 24, 0.94);
+        border-color: rgba(233, 230, 222, 0.45);
         box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.6);
     }
 
     .hero-night .signin-chip:hover {
         box-shadow: 4px 4px 0 rgba(37, 99, 235, 0.6);
+    }
+
+    /* Night veil: dims the whole scene, floating cards included, top-weighted
+       and fading toward the cloud base. Sits above the sprites (z 1) and
+       below the copy/sign-in controls (z 10). */
+    .hero-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+                180deg,
+                rgba(4, 8, 24, 0.58) 0%,
+                rgba(4, 8, 24, 0.64) 40%,
+                rgba(4, 8, 24, 0.6) 60%,
+                rgba(4, 8, 24, 0.32) 80%,
+                rgba(4, 8, 24, 0.12) 100%
+        );
     }
 
     /* ── Hero artwork: the cockpit scene itself, full-bleed ────────────────────

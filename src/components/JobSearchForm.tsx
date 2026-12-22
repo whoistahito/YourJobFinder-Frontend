@@ -179,7 +179,9 @@ export const JobSearchForm: React.FC = () => {
         />
           {/* Hero Section — owns the first screen. The cockpit artwork is the
               full-bleed backdrop; the floating job cards are sprites lifted
-              from the same illustration, re-placed around a clear copy zone. */}
+              from the same illustration, re-placed around a clear copy zone.
+              A top-weighted night veil sits over the art and sprites so the
+              copy and controls always meet a dark field. */}
           <section className="hero-night relative border-b border-[color:var(--clr-border)] overflow-hidden min-h-[100svh] flex flex-col justify-center">
               <picture className="contents">
                   <source media="(max-width: 767.98px)" srcSet={cockpitMobile}/>
@@ -193,6 +195,7 @@ export const JobSearchForm: React.FC = () => {
               <img src={cardSTr} alt="" className="hero-float hf-s-tr" decoding="async"/>
               <img src={cardSLow} alt="" className="hero-float hf-s-low" decoding="async"/>
               <img src={cardSRight} alt="" className="hero-float hf-s-right" decoding="async"/>
+              <div className="hero-veil" aria-hidden="true"/>
               <Link to="/login" className="signin-chip z-10">
                   <User size={14} weight="bold"/> Sign in
               </Link>
