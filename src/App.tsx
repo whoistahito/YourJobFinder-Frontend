@@ -13,6 +13,7 @@ import Blog from './pages/Blog';
 import Poster from './pages/Poster';
 import DesignSystem from './pages/DesignSystem';
 import WhyUsPreview from './pages/WhyUsPreview';
+import FormLab from './pages/FormLab';
 import Imprint from './pages/Imprint';
 import Privacy from './pages/Privacy';
 import Dashboard from './pages/Dashboard';
@@ -41,6 +42,8 @@ function App() {
                 <Route path="/poster" element={<Poster/>}/>
                 <Route path="/design-system" element={<DesignSystem/>}/>
                 <Route path="/why-us" element={<WhyUsPreview/>}/>
+                <Route path="/form-lab" element={<FormLab/>}/>
+                <Route path="/form-lab/:version" element={<FormLab/>}/>
                 <Route path="/dashboard/:userId" element={<Dashboard/>}/>
                 {/* Branded 404 — any unknown URL lands here */}
                 <Route path="*" element={<NotFound/>}/>
