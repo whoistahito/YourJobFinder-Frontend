@@ -131,7 +131,7 @@ export const JobSearchForm: React.FC = () => {
 
         // Desktop: sticky deck. No extra spacer runway — the two cards sit in
         // normal flow, so card 1 pins while card 2 slides over it and the
-        // form follows immediately after card 2 (no dead scroll, no gap).
+        // next section follows immediately after card 2 (no dead scroll).
         const setupDesktop = () => {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
@@ -224,30 +224,12 @@ export const JobSearchForm: React.FC = () => {
                   </div>
               </div>
           </section>
-          {/* Trust before the ask: how it works + privacy */}
-          <section id="how" className="relative stack-wide mx-auto px-6 pt-8 md:pt-16 space-y-10">
-              <div ref={stackRef} className="stack-wrapper">
-                  <div className="stack-spacer">
-                      <article className="stack-card" style={{'--i': 1} as React.CSSProperties}>
-                          <h2>How it works</h2>
-                          <div className="stack-line"/>
-                          <div className="max-w-2xl">
-                              <p className="subcopy mb-8 md:mb-0">You set the bar once. Every morning we read the new
-                                  listings against your profile and send the one that clears it. The rest you
-                                  never see.</p>
-                          </div>
-                          <MatchingFlowIllustrated/>
-                      </article>
-                      <article className="stack-card" style={{'--i': 2} as React.CSSProperties}>
-                          <WhyUsManifesto/>
-                      </article>
-                  </div>
-              </div>
-          </section>
           {/* Form Section — two steps: the job, then the required profile.
-              Uses the same 90rem frame as the cards above so the panel edges
-              and inner padding line up with the other sections on desktop. */}
-          <div id="subscription-form" className="relative w-full pt-8 md:pt-16 pb-20">
+              Sits directly below the hero: "Try it out" lands here, and the
+              how-it-works + privacy cards below carry the detail for anyone
+              who wants it first. Uses the same 90rem frame as those cards so
+              the panel edges and inner padding line up on desktop. */}
+          <div id="subscription-form" className="relative w-full pt-8 md:pt-16">
               <div className="stack-wide mx-auto px-6">
                   <div className="panel p-6 sm:p-10 md:p-14">
                       <Stepper steps={FORM_STEPS} current={step} className="mb-8"/>
@@ -415,6 +397,26 @@ export const JobSearchForm: React.FC = () => {
                   </div>
               </div>
           </div>
+          {/* How it works + privacy: reference detail below the form */}
+          <section id="how" className="relative stack-wide mx-auto px-6 pt-8 md:pt-16 space-y-10">
+              <div ref={stackRef} className="stack-wrapper">
+                  <div className="stack-spacer">
+                      <article className="stack-card" style={{'--i': 1} as React.CSSProperties}>
+                          <h2>How it works</h2>
+                          <div className="stack-line"/>
+                          <div className="max-w-2xl">
+                              <p className="subcopy mb-8 md:mb-0">You set the bar once. Every morning we read the new
+                                  listings against your profile and send the one that clears it. The rest you
+                                  never see.</p>
+                          </div>
+                          <MatchingFlowIllustrated/>
+                      </article>
+                      <article className="stack-card" style={{'--i': 2} as React.CSSProperties}>
+                          <WhyUsManifesto/>
+                      </article>
+                  </div>
+              </div>
+          </section>
           <Footer/>
       </main>
   );
